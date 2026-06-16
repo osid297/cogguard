@@ -1,0 +1,558 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: CogGuard API – Cognitive Cyber Defense Password Manager
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: vault
+    description: Encrypted credential vault
+  - name: analysis
+    description: Site risk analysis
+  - name: cognitive
+    description: Cognitive load estimation
+  - name: decision
+    description: Decision matrix engine
+  - name: stats
+    description: Dashboard statistics
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /unlock:
+    post:
+      operationId: unlockVault
+      tags: [vault]
+      summary: Unlock vault with master password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UnlockInput"
+      responses:
+        "200":
+          description: Vault unlocked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnlockResult"
+        "401":
+          description: Invalid master password
+
+  /credentials:
+    get:
+      operationId: listCredentials
+      tags: [vault]
+      summary: List all vault credentials (metadata only, passwords hidden)
+      responses:
+        "200":
+          description: List of credentials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Credential"
+    post:
+      operationId: createCredential
+      tags: [vault]
+      summary: Add a new credential to the vault
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CredentialInput"
+      responses:
+        "201":
+          description: Credential created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Credential"
+
+  /credentials/{id}:
+    get:
+      operationId: getCredential
+      tags: [vault]
+      summary: Get credential metadata by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Credential
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Credential"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateCredential
+      tags: [vault]
+      summary: Update a credential
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CredentialUpdate"
+      responses:
+        "200":
+          description: Updated credential
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Credential"
+    delete:
+      operationId: deleteCredential
+      tags: [vault]
+      summary: Delete a credential
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /credentials/{id}/reveal:
+    post:
+      operationId: revealCredential
+      tags: [vault]
+      summary: Decrypt and return the plaintext password
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RevealInput"
+      responses:
+        "200":
+          description: Decrypted password
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevealResult"
+        "401":
+          description: Wrong master password
+        "404":
+          description: Not found
+
+  /analyze-site:
+    post:
+      operationId: analyzeSite
+      tags: [analysis]
+      summary: Analyze a site URL and return risk classification with explanations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteAnalysisInput"
+      responses:
+        "200":
+          description: Risk analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteAnalysis"
+
+  /recent-checks:
+    get:
+      operationId: listRecentChecks
+      tags: [analysis]
+      summary: List recent site risk checks
+      responses:
+        "200":
+          description: Recent site checks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SiteAnalysis"
+
+  /cognitive-state:
+    get:
+      operationId: getCognitiveState
+      tags: [cognitive]
+      summary: Get the current session cognitive state
+      responses:
+        "200":
+          description: Current cognitive state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CognitiveState"
+
+  /behavior-sample:
+    post:
+      operationId: submitBehaviorSample
+      tags: [cognitive]
+      summary: Submit a behavioral data sample for cognitive load estimation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BehaviorSampleInput"
+      responses:
+        "200":
+          description: Updated cognitive state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CognitiveState"
+
+  /decision:
+    post:
+      operationId: evaluateDecision
+      tags: [decision]
+      summary: Evaluate the decision matrix for a URL + current cognitive state
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecisionInput"
+      responses:
+        "200":
+          description: Decision result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DecisionResult"
+
+  /queued-reviews:
+    get:
+      operationId: listQueuedReviews
+      tags: [decision]
+      summary: List autofill requests that were queued for review
+      responses:
+        "200":
+          description: Queued reviews
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/QueuedReview"
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [stats]
+      summary: Get dashboard statistics
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    UnlockInput:
+      type: object
+      required: [masterPassword]
+      properties:
+        masterPassword:
+          type: string
+          minLength: 8
+
+    UnlockResult:
+      type: object
+      required: [success, sessionToken]
+      properties:
+        success:
+          type: boolean
+        sessionToken:
+          type: string
+
+    Credential:
+      type: object
+      required: [id, siteName, siteUrl, username, riskTier, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        siteName:
+          type: string
+        siteUrl:
+          type: string
+        username:
+          type: string
+        riskTier:
+          type: string
+          enum: [Low, Medium, High, Critical]
+        notes:
+          type: ["string", "null"]
+        lastAccessedAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    CredentialInput:
+      type: object
+      required: [siteName, siteUrl, username, password]
+      properties:
+        siteName:
+          type: string
+        siteUrl:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+        notes:
+          type: string
+        masterPassword:
+          type: string
+
+    CredentialUpdate:
+      type: object
+      properties:
+        siteName:
+          type: string
+        siteUrl:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+        notes:
+          type: string
+        masterPassword:
+          type: string
+
+    RevealInput:
+      type: object
+      required: [masterPassword]
+      properties:
+        masterPassword:
+          type: string
+
+    RevealResult:
+      type: object
+      required: [password, credentialId]
+      properties:
+        password:
+          type: string
+        credentialId:
+          type: integer
+
+    SiteAnalysisInput:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+
+    SiteAnalysis:
+      type: object
+      required: [id, url, riskTier, riskScore, factors, checkedAt]
+      properties:
+        id:
+          type: integer
+        url:
+          type: string
+        riskTier:
+          type: string
+          enum: [Low, Medium, High, Critical]
+        riskScore:
+          type: number
+        factors:
+          type: array
+          items:
+            $ref: "#/components/schemas/RiskFactor"
+        checkedAt:
+          type: string
+
+    RiskFactor:
+      type: object
+      required: [name, impact, description]
+      properties:
+        name:
+          type: string
+        impact:
+          type: number
+        description:
+          type: string
+
+    CognitiveState:
+      type: object
+      required: [state, confidence, sampleCount, metrics, updatedAt]
+      properties:
+        state:
+          type: string
+          enum: [Fresh, Routine, Fatigued]
+        confidence:
+          type: number
+        sampleCount:
+          type: integer
+        metrics:
+          $ref: "#/components/schemas/CognitiveMetrics"
+        updatedAt:
+          type: string
+
+    CognitiveMetrics:
+      type: object
+      required: [avgTypingSpeed, errorRate, avgReactionTime, mouseJitter]
+      properties:
+        avgTypingSpeed:
+          type: number
+        errorRate:
+          type: number
+        avgReactionTime:
+          type: number
+        mouseJitter:
+          type: number
+
+    BehaviorSampleInput:
+      type: object
+      required: [typingSpeed, errorCount, reactionTimeMs, mouseJitter]
+      properties:
+        typingSpeed:
+          type: number
+        errorCount:
+          type: integer
+        reactionTimeMs:
+          type: number
+        mouseJitter:
+          type: number
+
+    DecisionInput:
+      type: object
+      required: [url, credentialId]
+      properties:
+        url:
+          type: string
+        credentialId:
+          type: integer
+
+    DecisionResult:
+      type: object
+      required: [action, reason, riskTier, cognitiveState, url]
+      properties:
+        action:
+          type: string
+          enum: [allow, warn, block, queue]
+        reason:
+          type: string
+        riskTier:
+          type: string
+          enum: [Low, Medium, High, Critical]
+        cognitiveState:
+          type: string
+          enum: [Fresh, Routine, Fatigued]
+        cooldownSeconds:
+          type: ["integer", "null"]
+        url:
+          type: string
+
+    QueuedReview:
+      type: object
+      required: [id, url, credentialId, riskTier, cognitiveState, queuedAt]
+      properties:
+        id:
+          type: integer
+        url:
+          type: string
+        credentialId:
+          type: integer
+        riskTier:
+          type: string
+          enum: [Low, Medium, High, Critical]
+        cognitiveState:
+          type: string
+          enum: [Fresh, Routine, Fatigued]
+        queuedAt:
+          type: string
+
+    DashboardStats:
+      type: object
+      required: [totalCredentials, riskDistribution, totalSiteChecks, currentCognitiveState, queuedReviewsCount, recentActivity]
+      properties:
+        totalCredentials:
+          type: integer
+        riskDistribution:
+          $ref: "#/components/schemas/RiskDistribution"
+        totalSiteChecks:
+          type: integer
+        currentCognitiveState:
+          type: string
+          enum: [Fresh, Routine, Fatigued]
+        queuedReviewsCount:
+          type: integer
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+
+    RiskDistribution:
+      type: object
+      required: [Low, Medium, High, Critical]
+      properties:
+        Low:
+          type: integer
+        Medium:
+          type: integer
+        High:
+          type: integer
+        Critical:
+          type: integer
+
+    ActivityItem:
+      type: object
+      required: [type, description, timestamp]
+      properties:
+        type:
+          type: string
+          enum: [credential_added, site_checked, decision_made, cognitive_update]
+        description:
+          type: string
+        timestamp:
+          type: string

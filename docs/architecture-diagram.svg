@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="580" viewBox="0 0 900 580" font-family="'JetBrains Mono', 'Courier New', monospace">
+  <!-- Background -->
+  <rect width="900" height="580" fill="#060d1f" rx="12"/>
+
+  <!-- Title -->
+  <text x="450" y="38" text-anchor="middle" font-size="17" font-weight="bold" fill="#2dd4bf" letter-spacing="2">CogGuard — System Architecture</text>
+  <text x="450" y="56" text-anchor="middle" font-size="11" fill="#64748b">Cognitive Cyber Defense System · Data Flow</text>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- ROW 1: Inputs -->
+  <!-- ══════════════════════════════════════════════ -->
+
+  <!-- Behavioral Signals box -->
+  <rect x="40" y="90" width="200" height="90" rx="8" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="140" y="114" text-anchor="middle" font-size="10" fill="#94a3b8" letter-spacing="1">BEHAVIORAL SIGNALS</text>
+  <line x1="60" y1="122" x2="220" y2="122" stroke="#1e293b" stroke-width="1"/>
+  <text x="140" y="141" text-anchor="middle" font-size="11" fill="#e2e8f0">⌨  Keystroke speed</text>
+  <text x="140" y="157" text-anchor="middle" font-size="11" fill="#e2e8f0">✗  Error rate</text>
+  <text x="140" y="173" text-anchor="middle" font-size="11" fill="#e2e8f0">⏱  Reaction time · 🖱 Jitter</text>
+
+  <!-- URL Input box -->
+  <rect x="660" y="90" width="200" height="90" rx="8" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="760" y="114" text-anchor="middle" font-size="10" fill="#94a3b8" letter-spacing="1">URL INPUT</text>
+  <line x1="680" y1="122" x2="840" y2="122" stroke="#1e293b" stroke-width="1"/>
+  <text x="760" y="141" text-anchor="middle" font-size="11" fill="#e2e8f0">https://target-site.com</text>
+  <text x="760" y="157" text-anchor="middle" font-size="11" fill="#94a3b8">from autofill request</text>
+  <text x="760" y="173" text-anchor="middle" font-size="11" fill="#94a3b8">or manual analysis</text>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- ROW 2: Core engines -->
+  <!-- ══════════════════════════════════════════════ -->
+
+  <!-- Cognitive Load Estimator -->
+  <rect x="40" y="245" width="230" height="130" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="155" y="268" text-anchor="middle" font-size="10" fill="#818cf8" letter-spacing="1">COGNITIVE LOAD ESTIMATOR</text>
+  <line x1="60" y1="276" x2="250" y2="276" stroke="#1e293b" stroke-width="1"/>
+  <text x="155" y="296" text-anchor="middle" font-size="11" fill="#e2e8f0">Rolling baseline (20 samples)</text>
+  <text x="155" y="314" text-anchor="middle" font-size="11" fill="#e2e8f0">Z-score per signal</text>
+  <text x="155" y="332" text-anchor="middle" font-size="11.5" fill="#a5b4fc" font-weight="bold">Z = Σ wᵢ · (xᵢ − μᵢ) / σᵢ</text>
+  <text x="155" y="352" text-anchor="middle" font-size="10.5" fill="#64748b">Argon2id · AES-256-GCM backend</text>
+  <text x="155" y="366" text-anchor="middle" font-size="10.5" fill="#64748b">PostgreSQL: behavior_samples</text>
+
+  <!-- Site Risk Classifier -->
+  <rect x="630" y="245" width="230" height="130" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="745" y="268" text-anchor="middle" font-size="10" fill="#f59e0b" letter-spacing="1">SITE RISK CLASSIFIER</text>
+  <line x1="650" y1="276" x2="840" y2="276" stroke="#1e293b" stroke-width="1"/>
+  <text x="745" y="296" text-anchor="middle" font-size="11" fill="#e2e8f0">7 heuristic features</text>
+  <text x="745" y="314" text-anchor="middle" font-size="11" fill="#e2e8f0">Homograph · TLD · Entropy</text>
+  <text x="745" y="332" text-anchor="middle" font-size="11" fill="#e2e8f0">Keywords · Subdomain · Length</text>
+  <text x="745" y="350" text-anchor="middle" font-size="11.5" fill="#fbbf24" font-weight="bold">Score 0–100 → Low/Med/High/Crit</text>
+  <text x="745" y="366" text-anchor="middle" font-size="10.5" fill="#64748b">SHAP-style factor attribution</text>
+
+  <!-- Decision Matrix (centre) -->
+  <rect x="310" y="235" width="280" height="150" rx="8" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="450" y="260" text-anchor="middle" font-size="10" fill="#2dd4bf" letter-spacing="1.5">DECISION MATRIX ENGINE</text>
+  <line x1="330" y1="268" x2="570" y2="268" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Mini matrix table -->
+  <text x="345" y="288" font-size="9" fill="#64748b">State\Risk</text>
+  <text x="415" y="288" font-size="9" fill="#64748b">Low</text>
+  <text x="455" y="288" font-size="9" fill="#64748b">Med</text>
+  <text x="497" y="288" font-size="9" fill="#64748b">High</text>
+  <text x="535" y="288" font-size="9" fill="#64748b">Crit</text>
+
+  <text x="345" y="308" font-size="9" fill="#e2e8f0">Fresh</text>
+  <text x="412" y="308" font-size="9.5" fill="#10b981" font-weight="bold">AL</text>
+  <text x="452" y="308" font-size="9.5" fill="#10b981" font-weight="bold">AL</text>
+  <text x="493" y="308" font-size="9.5" fill="#f59e0b" font-weight="bold">WN</text>
+  <text x="533" y="308" font-size="9.5" fill="#ef4444" font-weight="bold">BK</text>
+
+  <text x="345" y="326" font-size="9" fill="#e2e8f0">Routine</text>
+  <text x="412" y="326" font-size="9.5" fill="#10b981" font-weight="bold">AL</text>
+  <text x="452" y="326" font-size="9.5" fill="#f59e0b" font-weight="bold">WN</text>
+  <text x="493" y="326" font-size="9.5" fill="#f59e0b" font-weight="bold">WN</text>
+  <text x="533" y="326" font-size="9.5" fill="#ef4444" font-weight="bold">BK</text>
+
+  <text x="345" y="344" font-size="9" fill="#e2e8f0">Fatigued</text>
+  <text x="412" y="344" font-size="9.5" fill="#f59e0b" font-weight="bold">WN</text>
+  <text x="452" y="344" font-size="9.5" fill="#f59e0b" font-weight="bold">WN</text>
+  <text x="493" y="344" font-size="9.5" fill="#ef4444" font-weight="bold">BK</text>
+  <text x="533" y="344" font-size="9.5" fill="#60a5fa" font-weight="bold">QU</text>
+
+  <text x="450" y="372" text-anchor="middle" font-size="9.5" fill="#64748b">AL=Allow · WN=Warn · BK=Block · QU=Queue</text>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- ROW 3: Output actions -->
+  <!-- ══════════════════════════════════════════════ -->
+
+  <!-- 4 action boxes -->
+  <rect x="40" y="450" width="170" height="60" rx="6" fill="#10b981" fill-opacity="0.1" stroke="#10b981" stroke-width="1.5"/>
+  <text x="125" y="476" text-anchor="middle" font-size="12" font-weight="bold" fill="#10b981">✓  ALLOW</text>
+  <text x="125" y="494" text-anchor="middle" font-size="10" fill="#6ee7b7">Autofill proceeds silently</text>
+
+  <rect x="230" y="450" width="170" height="60" rx="6" fill="#f59e0b" fill-opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="315" y="476" text-anchor="middle" font-size="12" font-weight="bold" fill="#f59e0b">⚠  WARN</text>
+  <text x="315" y="494" text-anchor="middle" font-size="10" fill="#fcd34d">Fill + risk explanation</text>
+
+  <rect x="500" y="450" width="170" height="60" rx="6" fill="#ef4444" fill-opacity="0.1" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="585" y="476" text-anchor="middle" font-size="12" font-weight="bold" fill="#ef4444">✗  BLOCK</text>
+  <text x="585" y="494" text-anchor="middle" font-size="10" fill="#fca5a5">Autofill refused</text>
+
+  <rect x="690" y="450" width="170" height="60" rx="6" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="775" y="476" text-anchor="middle" font-size="12" font-weight="bold" fill="#60a5fa">⏸  QUEUE</text>
+  <text x="775" y="494" text-anchor="middle" font-size="10" fill="#93c5fd">Defer to fresh session</text>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- ARROWS -->
+  <!-- ══════════════════════════════════════════════ -->
+
+  <!-- Behavioral → Estimator (down) -->
+  <line x1="140" y1="180" x2="140" y2="245" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <polygon points="133,240 140,255 147,240" fill="#818cf8"/>
+
+  <!-- URL → Classifier (down) -->
+  <line x1="760" y1="180" x2="760" y2="245" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <polygon points="753,240 760,255 767,240" fill="#f59e0b"/>
+
+  <!-- Estimator → Decision (right) -->
+  <line x1="270" y1="310" x2="310" y2="310" stroke="#818cf8" stroke-width="1.5"/>
+  <polygon points="305,303 320,310 305,317" fill="#818cf8"/>
+
+  <!-- Classifier → Decision (left) -->
+  <line x1="630" y1="310" x2="590" y2="310" stroke="#f59e0b" stroke-width="1.5"/>
+  <polygon points="595,303 580,310 595,317" fill="#f59e0b"/>
+
+  <!-- Decision → Allow -->
+  <line x1="380" y1="385" x2="200" y2="450" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="195,443 205,458 212,445" fill="#10b981"/>
+
+  <!-- Decision → Warn -->
+  <line x1="420" y1="385" x2="340" y2="450" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="335,443 345,458 352,445" fill="#f59e0b"/>
+
+  <!-- Decision → Block -->
+  <line x1="480" y1="385" x2="560" y2="450" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="548,445 565,458 563,443" fill="#ef4444"/>
+
+  <!-- Decision → Queue -->
+  <line x1="520" y1="385" x2="720" y2="450" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="708,445 725,458 723,443" fill="#3b82f6"/>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- DATABASE badge bottom-left -->
+  <!-- ══════════════════════════════════════════════ -->
+  <rect x="40" y="540" width="820" height="26" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <text x="450" y="558" text-anchor="middle" font-size="10" fill="#475569">
+    PostgreSQL (Drizzle ORM):  credentials · site_analyses · behavior_samples · queued_reviews · activity_log  ·  Argon2id + AES-256-GCM  ·  Zero-knowledge
+  </text>
+
+  <!-- Legend top-right -->
+  <rect x="700" y="80" width="160" height="10" rx="3" fill="none"/>
+</svg>
